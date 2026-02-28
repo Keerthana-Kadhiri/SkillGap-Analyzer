@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Skill Self-Assessment</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(to right,#5ff4ff);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    width:550px;
+    color:black;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    font-size:14px;
+    opacity:0.9;
+    margin-bottom:30px;
+}
+
+.section-title{
+    margin-top:25px;
+    margin-bottom:10px;
+    font-weight:bold;
+    font-size:18px;
+}
+
+.skill{
+    margin-bottom:22px;
+}
+
+.skill label{
+    display:flex;
+    justify-content:space-between;
+    font-size:14px;
+    margin-bottom:6px;
+}
+
+/* SLIDER TRACK */
+input[type=range]{
+    width:100%;
+    height:6px;
+    border-radius:5px;
+    outline:none;
+    appearance:none;
+    background:linear-gradient(to right,#1f6fff 50%,#ffffff80 50%);
+}
+
+/* SLIDER THUMB */
+input[type=range]::-webkit-slider-thumb{
+    appearance:none;
+    width:16px;
+    height:16px;
+    border-radius:50%;
+    background:#1f6fff;
+    cursor:pointer;
+    border:none;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    margin-top:35px;
+    padding:14px;
+    border:none;
+    border-radius:25px;
+    background:white;
+    color:#1f6fff;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.03);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Skill Self-Assessment</h1>
+
+<div class="subtitle">
+Please rate your proficiency on a scale of 1 (Beginner) to 10 (Expert)<br>
+Know your strengths. Plan your growth.
+</div>
+
+<form method="POST" action="/save-assessment">
+
+<!-- CORE SKILLS -->
+<div class="section-title">Core Skills</div>
+
+{% for skill in core_skills %}
+<div class="skill">
+<label>
+{{skill}}
+<span id="{{skill}}_val">5 / 10</span>
+</label>
+
+<input type="range"
+name="{{skill}}"
+min="1" max="10" value="5"
+oninput="updateSlider(this)">
+</div>
+{% endfor %}
+
+<!-- ROLE SPECIFIC SKILLS -->
+<div class="section-title">Role-Specific Skills</div>
+
+{% for skill in role_skills %}
+<div class="skill">
+<label>
+{{skill}}
+<span id="{{skill}}_val">5 / 10</span>
+</label>
+
+<input type="range"
+name="{{skill}}"
+min="1" max="10" value="5"
+oninput="updateSlider(this)">
+</div>
+{% endfor %}
+
+<button type="submit">Analyze Skill Gap</button>
+
+</form>
+</div>
+
+<script>
+
+function updateSlider(slider){
+
+let value = (slider.value - slider.min) / (slider.max - slider.min) * 100;
+
+slider.style.background =
+`linear-gradient(to right,#1f6fff ${value}%,#ffffff80 ${value}%)`;
+
+slider.previousElementSibling.querySelector("span").innerText =
+slider.value + " / 10";
+
+}
+
+/* INITIAL LOAD */
+document.querySelectorAll("input[type=range]").forEach(slider=>{
+updateSlider(slider);
+});
+
+</script>
+
+</body>
+</html>

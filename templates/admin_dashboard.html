@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+background:linear-gradient(120deg,#1e3c72,#2a5298);
+color:white;
+}
+
+/* HEADER */
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 40px;
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+}
+
+.header h2{
+margin:0;
+}
+
+.logout{
+text-decoration:none;
+background:#ff5252;
+color:white;
+padding:10px 18px;
+border-radius:20px;
+font-weight:600;
+transition:0.3s;
+}
+
+.logout:hover{
+background:#ff1744;
+}
+
+/* CONTAINER */
+
+.container{
+padding:40px;
+}
+
+/* CARDS */
+
+.card-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+margin-bottom:40px;
+}
+
+.card{
+background:white;
+color:#333;
+padding:25px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card h3{
+margin:10px 0;
+font-size:28px;
+color:#2a5298;
+}
+
+/* TABLE */
+
+.table-section{
+background:white;
+color:#333;
+border-radius:15px;
+padding:25px;
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
+overflow-x:auto;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th{
+background:#2a5298;
+color:white;
+padding:12px;
+}
+
+td{
+padding:10px;
+border-bottom:1px solid #ddd;
+text-align:center;
+}
+
+tr:hover{
+background:#f5f5f5;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h2>⚙ Admin Dashboard</h2>
+<a href="/admin/logout" class="logout">Logout</a>
+</div>
+
+<div class="container">
+
+<!-- TOP CARDS -->
+
+<div class="card-container">
+
+<div class="card">
+<h4>👤Total Users</h4>
+<h3>{{ total_users }}</h3>
+</div>
+
+<div class="card">
+<h4>💼Total Roles</h4>
+<h3>{{ total_roles }}</h3>
+</div>
+
+<div class="card">
+<h4>📊Assessments Taken</h4>
+<h3>{{ total_assessments }}</h3>
+</div>
+
+</div>
+
+<!-- USER TABLE -->
+
+<div class="table-section">
+
+<h3>👩‍🎓 Student Details</h3>
+
+<table>
+
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Year</th>
+<th>Career Role</th>
+</tr>
+
+{% for user in users %}
+<tr>
+<td>{{ user.name }}</td>
+<td>{{ user.email }}</td>
+<td>{{ user.year_of_study }}</td>
+<td>{{ user.role_name }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</div>
+
+</body>
+</html>

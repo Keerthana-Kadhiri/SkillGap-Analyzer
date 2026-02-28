@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Skill Gap Analysis</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(120deg,#e3f2fd,#ffffff);
+}
+
+/* TOP CARD */
+
+.top-card{
+    width:85%;
+    margin:30px auto;
+    background:white;
+    border-radius:18px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 8px 25px rgba(0,0,0,0.1);
+}
+
+.readiness{
+    font-size:55px;
+    font-weight:bold;
+    color:#00c853;
+}
+
+.status{
+    font-size:18px;
+    font-weight:600;
+    color:#555;
+}
+
+/* GRAPH CARD */
+
+.graph-card{
+    width:85%;
+    margin:20px auto;
+    background:white;
+    border-radius:18px;
+    padding:25px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.1);
+}
+
+/* BUTTON */
+
+.btn{
+    display:block;
+    width:260px;
+    margin:25px auto 10px;
+    padding:14px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(45deg,#2962ff,#00c853);
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 🏆 TOP SECTION -->
+
+<div class="top-card">
+
+    <h2>🎯 Career Objective: {{ career }}</h2>
+
+    <div class="readiness">{{ readiness }}%</div>
+
+    <div class="status">
+        {% if readiness >= 80 %}
+            ⚡ Industry Ready
+        {% elif readiness >= 60 %}
+            🔥 Almost There
+        {% else %}
+            🚀 Keep Learning
+        {% endif %}
+    </div>
+
+</div>
+
+<!-- 📊 GRAPH -->
+
+<div class="graph-card">
+
+    <canvas id="skillChart"></canvas>
+
+    <form action="/recommendations">
+        <button class="btn">📄 View Recommendations</button>
+    </form>
+
+</div>
+
+<script>
+
+const labels = {{ skills | tojson }};
+const studentData = {{ student_levels | tojson }};
+const industryData = {{ industry_levels | tojson }};
+
+/* 🔥 FORCE START FROM 0 FOR ANIMATION */
+
+const startStudent = new Array(studentData.length).fill(0);
+const startIndustry = new Array(industryData.length).fill(0);
+
+const ctx = document.getElementById('skillChart').getContext('2d');
+
+const chart = new Chart(ctx, {
+
+    type: 'bar',
+
+    data: {
+        labels: labels,
+        datasets: [
+        {
+            label:"Your Skills",
+            data:startStudent,
+            backgroundColor:"#00c853",
+            borderRadius:8
+        },
+        {
+            label:"Industry Required",
+            data:startIndustry,
+            backgroundColor:"#2962ff",
+            borderRadius:8
+        }]
+    },
+
+    options:{
+        responsive:true,
+        animation:false,
+        scales:{
+            y:{ beginAtZero:true, ticks:{stepSize:1}}
+        }
+    }
+});
+
+/* 💥 ZUIIIII ANIMATION */
+
+setTimeout(() => {
+
+    chart.data.datasets[0].data = studentData;
+    chart.data.datasets[1].data = industryData;
+
+    chart.update({
+        duration:1800,
+        easing:'easeOutQuart'
+    });
+
+}, 400);
+
+</script>
+
+</body>
+</html>

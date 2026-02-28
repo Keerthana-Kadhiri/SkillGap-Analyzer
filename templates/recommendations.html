@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Recommendations</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+body{
+font-family:Segoe UI;
+margin:0;
+background:linear-gradient(to right,#5f9cff,#6be4c1);
+padding:30px;
+}
+
+.top-section{
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+color:white;
+margin-bottom:30px;
+}
+
+.role-title{
+font-size:28px;
+font-weight:bold;
+}
+
+/* ---------- CIRCLE ---------- */
+
+.circle-wrap{text-align:center;}
+
+.circle{
+width:130px;
+height:130px;
+border-radius:50%;
+background:conic-gradient(#00e676 {{ readiness }}%, #e0e0e0 0%);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:28px;
+font-weight:bold;
+color:#333;
+animation: grow 1.5s ease;
+margin:auto;
+}
+
+@keyframes grow{
+from{transform:scale(0.5);opacity:0;}
+to{transform:scale(1);opacity:1;}
+}
+
+.circle-wrap p{
+color:white;
+margin-top:10px;
+font-weight:600;
+}
+
+/* ---------- CARD ---------- */
+
+.card{
+background:white;
+border-radius:15px;
+padding:20px;
+margin-bottom:20px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+transition:0.3s;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+}
+
+.card:hover{transform:translateY(-5px);}
+
+.card-left{max-width:70%;}
+
+.card-header{
+display:flex;
+align-items:center;
+gap:10px;
+margin-bottom:10px;
+}
+
+.card h3{margin:0;color:#333;}
+
+.priority-dot{
+width:14px;
+height:14px;
+border-radius:50%;
+}
+
+.red{background:#ff5252;}
+.orange{background:#ffb300;}
+.green{background:#00e676;}
+
+.priority-text{
+font-weight:bold;
+}
+
+.red-text{color:#ff5252;}
+.orange-text{color:#ff9800;}
+.green-text{color:#00c853;}
+
+.card p{color:#555;font-weight:500;}
+
+.card ul{
+margin-top:10px;
+padding-left:18px;
+}
+
+.card li{
+margin-bottom:5px;
+color:#444;
+}
+
+/* ---------- CHART ---------- */
+
+.chart-box{
+width:120px;
+height:120px;
+}
+
+/* ---------- BUTTON ---------- */
+
+.back-btn{
+display:inline-block;
+padding:12px 25px;
+background:linear-gradient(45deg,#2196f3,#21cbf3);
+color:white;
+text-decoration:none;
+border-radius:25px;
+font-weight:600;
+transition:0.3s;
+}
+
+.back-btn:hover{
+transform:scale(1.05);
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TOP -->
+
+<div class="top-section">
+
+    <div class="role-title">
+        {{ role }} – Recommendations
+    </div>
+
+    <div class="circle-wrap">
+        <div class="circle">{{ readiness }}%</div>
+        <p>Overall Job Readiness</p>
+    </div>
+
+</div>
+
+<!-- CARDS -->
+
+{% for rec in recommendations %}
+
+<div class="card">
+
+    <div class="card-left">
+
+        <div class="card-header">
+            <h3>⭐ {{ rec.skill }}</h3>
+            <div class="priority-dot {{ rec.color }}"></div>
+        </div>
+
+        <!-- NEW GAP + PRIORITY TEXT -->
+        <p>
+            Gap: <b>{{ rec.gap }}</b> –
+            <span class="priority-text {{ rec.color }}-text">
+                {{ rec.priority }} Priority
+            </span>
+        </p>
+
+        <p>{{ rec.message }}</p>
+
+        <ul>
+            {% for tip in rec.tips %}
+            <li>{{ tip }}</li>
+            {% endfor %}
+        </ul>
+
+    </div>
+
+    <!-- SIDE GRAPH -->
+    <div class="chart-box">
+        <canvas id="chart{{ loop.index }}"></canvas>
+    </div>
+
+</div>
+
+{% endfor %}
+
+<div style="text-align:center; margin-top:30px;">
+    <a href="/home" class="back-btn">⬅ Back to Home</a>
+</div>
+
+<!-- CHART SCRIPT -->
+
+<script>
+
+{% for rec in recommendations %}
+
+new Chart(document.getElementById("chart{{loop.index}}"), {
+type: 'doughnut',
+data: {
+datasets: [{
+data: [{{rec.current}}, {{rec.gap}}],
+backgroundColor: ["#00e676", "{{rec.color}}"],
+borderWidth:0
+}]
+},
+options:{
+plugins:{legend:{display:false}},
+cutout:"70%"
+}
+});
+
+{% endfor %}
+
+</script>
+
+</body>
+</html>

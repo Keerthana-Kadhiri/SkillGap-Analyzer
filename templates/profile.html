@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Profile</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+        }
+
+        .profile-card {
+            max-width: 440px;
+            margin: 110px auto;
+            padding: 30px;
+            background: rgba(255,255,255,0.12);
+            border-radius: 14px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 9px;
+            border-radius: 6px;
+            border: none;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="profile-card">
+    <h2>Your Profile</h2>
+
+    <form method="POST">
+
+        <label>🎓 Department</label>
+        <input type="text" name="department"
+               placeholder="e.g., Computer Science"
+               required>
+
+        <label>📘 Year of Study</label>
+        <input type="text" name="year"
+               placeholder="e.g., 2"
+               required>
+
+        <label>🎯 Career Objective</label>
+
+<select name="career_objective" required>
+    <option value="">-- Select Role --</option>
+    <option value="1">Software Developer</option>
+    <option value="2">Web Developer</option>
+    <option value="3">Data Analyst</option>
+    <option value="4">Data Scientist</option>
+    <option value="5">Cyber Security Analyst</option>
+    <option value="6">Cloud Engineer</option>
+    <option value="7">DevOps Engineer</option>
+    <option value="8">Database Administrator</option>
+    <option value="9">QA Tester</option>
+    <option value="10">UI/UX Designer</option>
+</select>
+
+
+        <button type="submit">Save Profile</button>
+
+    </form>
+</div>
+
+</body>
+</html>
